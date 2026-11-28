@@ -1,25 +1,30 @@
 {
-  "background_color": "#FAF9F6",
-  "description": "Your exam, planned day by day. Real syllabus, real timetable, focus timer, your own questions and a mistake notebook. No account, no upload.",
+  "name": "LifeAdmin",
+  "short_name": "LifeAdmin",
+  "description": "Step-by-step plans for Indian admin tasks, with real official links.",
+  "start_url": ".",
+  "scope": "./",
   "display": "standalone",
+  "background_color": "#F5F3ED",
+  "theme_color": "#253E35",
   "icons": [
     {
-      "purpose": "any",
-      "sizes": "any",
-      "src": "icon.svg",
-      "type": "image/svg+xml"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "purpose": "maskable",
+      "src": "favicon.png",
       "sizes": "512x512",
-      "src": "icon.svg",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ],
-  "name": "StudySOS",
-  "orientation": "portrait",
-  "scope": "./",
-  "short_name": "StudySOS",
-  "start_url": "index.html",
-  "theme_color": "#243B67"
+  ]
 }
