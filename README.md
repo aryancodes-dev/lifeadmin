@@ -1,145 +1,235 @@
+# 🎓 StudySOS — Study Less Randomly. Prepare More Intelligently.
+
 <div align="center">
 
-# 🗂️ LifeAdmin
+![StudySOS](https://img.shields.io/badge/StudySOS-Live-FFB86B?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.0-243B67?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Web-PWA-FFB86B?style=for-the-badge)
+![Backend](https://img.shields.io/badge/Backend-Supabase-3ECF8E?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
-### Turn any real-life Indian admin task into a step-by-step plan — with the documents you need and the real official links.
+**The complete, intelligent, AI-powered exam preparation platform.**
 
-**No signup. Everything saved on this device.**
+*Upload your syllabus → Analyse your exam → Learn → Practise → Real mock exam → Analyse results → Revise intelligently.*
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![PWA](https://img.shields.io/badge/PWA-5A0FC0?style=for-the-badge&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
-[![No Signup](https://img.shields.io/badge/Signup-Not%20needed-253E35?style=for-the-badge)](https://github.com/aryancodes-dev)
-
-> LifeAdmin — turn any real-life Indian admin task into a step-by-step plan with the documents you need and the real official links. No signup, everything saved on this device.
+[🚀 Live Demo](https://aryancodes-dev.github.io/studysos/) • [📖 How to Use](#-how-to-use) • [⚙️ Backend Setup](#️-backend-setup-supabase) • [🤝 Contributing](#-contributing)
 
 </div>
 
 ---
 
-## ✨ What it does
+## ✨ What is StudySOS?
 
-Indian admin work — Aadhaar corrections, certificates, PAN, passport, voter ID — is confusing: which form, which documents, which website, in what order? LifeAdmin answers all four. Pick a task, and it gives you the **real steps in the right order**, the **exact documents to carry**, and **links to the real official government portals** — nothing invented, nothing fake.
+**StudySOS turns your syllabus into a complete preparation plan — honestly, with no fake questions and no fake promises.**
 
-Every workflow follows the official process as published by the government portal linked in each step, and reminds you to verify on the official site before you apply, because rules, fees and forms change.
+Upload a syllabus (PDF, photo, or text) and StudySOS:
+- Reads it properly — real text, or OCR for scanned pages and photos
+- Breaks it into subjects, units, chapters, topics and subtopics
+- Builds a **real day-by-day timetable** up to your exam date
+- Gives you practice questions, flashcards, notes, and **real timed mock exams** in your exam's actual pattern
+- Tracks your weak topics, your mistakes, and your progress — and tells you exactly what to revise next
 
-## 🧭 Features
+> **Honesty rules, built in:**
+> - Only **your uploaded papers** are analysed for PYQs — never fabricated, never "predicted" exam questions
+> - Actual PYQ / Repeated / Generated practice / Prediction-estimate are **clearly labelled separately**
+> - No guarantee of exam questions. Ever.
+> - MAKAUT's official PYQ database covers **2009–2013 only** — StudySOS says so, and shows the gaps honestly
 
-| Feature | What you get |
+---
+
+## 🎯 Features
+
+### 📄 1. Upload Syllabus — PDF, Photo, or Text
+| Upload type | How it works |
 |---|---|
-| **13 verified workflows** | Aadhaar address change, Aadhaar name correction, address change on five documents, income certificate, domicile / residence certificate, NSP scholarship, driving licence renewal, bank account opening, birth certificate, PAN card, voter ID registration, college admission documents, fresh passport |
-| **Step-by-step plans** | Each workflow breaks into ordered steps, each with its real official link — open the portal straight from the step |
-| **Document checklists** | Every workflow lists exactly which documents you need, so you never reach the counter unprepared |
-| **Task builder** | Start from a ready workflow or build your own task, add steps, set deadlines, and track it to done |
-| **Document Vault** | Keep your documents organised in one place on your device |
-| **Calendar & agenda** | Deadlines and reminders in a monthly calendar with an upcoming-tasks agenda |
-| **Saved plans** | Save any plan and come back to it later — it stays on your device |
-| **History** | Everything you created and finished, grouped by day |
-| **Ready-to-copy messages** | Polite, ready-to-send messages — follow up on a pending application, request a correction, ask what documents are required, confirm an appointment |
-| **Downloadable plans** | Download any plan as a clean standalone document to keep or share |
-| **Light & dark theme** | Switch appearance in Settings; your choice is remembered |
-| **Keyboard shortcuts** | `/` search tasks · `N` new task · `T` switch theme · `?` help · `Esc` close |
-| **Works offline after first load** | Once loaded, everything you saved works without internet — the service worker caches the app shell (official links need internet, as they open government portals). Offline use has not been verified on a real device yet. |
-| **Developer Only backend** | Optional own backend (Node.js + Express + SQLite), hidden in Settings — normal users never need it; the app works fully on-device without it |
-| **Notification centre** | Bell in the top bar lists overdue tasks, due deadlines and expiring documents, made on this device from your own data |
-| **Complete Settings** | Profile &amp; Account (own-backend email + password login), Appearance (light / dark / system), Language, Notifications, Privacy &amp; Data (export, clear history, clear saved plans, delete all — each two-tap), About, Help — Developer Only last |
+| **PDF** | Real text-layer extraction (pdf.js). Scanned PDFs get an OCR offer. Never shows raw PDF binary, `stream` / `endobj` / JFIF garbage |
+| **Photo / Screenshot** | Full OCR — photo is prepared first (black bars trimmed, enlarged, contrast fixed), tried at **all 4 rotations**, and scored by real words. Your sideways syllabus photo reads correctly. If it can't be read clearly, it says so — no garbage text |
+| **.txt / Paste** | Clean text, binary-garbage rejected automatically |
+| **Upload progress** | Live **% + progress bar** on every upload — image OCR, PDF extraction, scanned-PDF OCR, .txt — never looks stuck |
 
-## 🚀 How to use
+### 🧠 2. Intelligent Syllabus Analysis
+- Auto-detects subjects, units, chapters, topics, subtopics
+- Removes duplicate topics, corrects obvious extraction errors
+- Clean hierarchical structure — edit, rename, add, remove, rearrange topics
+- **Your priority only** — you mark each topic High / Medium / Low. Priority is never auto-invented
 
-1. **Open `index.html`** in any modern browser — or visit the live site on GitHub Pages.
-2. **Pick a workflow** from *Start from a ready workflow* — for example, *Change address on Aadhaar*.
-3. **Follow the steps** in order. Each step links to the official portal where that step is actually done.
-4. **Tick off documents** in the checklist as you arrange them, and **save the plan** to track it.
-5. **Check the Calendar** for deadlines, the **Document Vault** for your papers, and **History** to see what you have finished.
-6. **Need help?** Open **Help** from the menu — it explains how LifeAdmin works, the shortcuts, and your privacy.
+### 📚 3. Learn — Your Way
+- **7-step workflow:** Upload syllabus → Analyse the exam → Learn → Practise → Real mock exam → Analyse results → Revise intelligently
+- **Notes** — folders, bookmarks, search, copy, real PDF export
+- **Flashcards** — create your own, flip, mark known / unknown
+- **Formula sheets** + quick revision
+- **Focus timer** — real countdown, custom minutes, distraction-free study mode
+- **Streaks + daily goals**
 
-> ⚠️ **Always verify on the official site before you apply.** Rules, fees and forms change, and the official portal is the final word.
+### 📝 4. Practise — Your Own Question Bank
+- Add your own questions per topic (question + 4 options + correct answer + explanation)
+- Timed MCQ quizzes from **your** questions, with negative-marking setting
+- **Mistake notebook** — every wrong answer, saved for revision
+- **Weak-topic identification** — computed from your actual answers, not guessed
 
-## 🛠️ Tech stack
+### 🏆 5. Real Exam Mode — Your Exam's Real Pattern
+| Exam | Pattern |
+|---|---|
+| **MAKAUT BCA** | Group A 10×1, Group B any 3 of 5 ×5, Group C any 3 of 5 ×15 = 100 |
+| **JEE Main** | MCQ + numerical, negative marking |
+| **UPSC** | Prelims MCQ + negative / Mains descriptive |
+| **GATE** | MCQ / MSQ / NAT, negative on MCQ only |
+| **CA** | MCQ + descriptive mix |
+| **CBSE / ICSE / WBBSE / WBCHSE / NEET / SSC / Banking / State boards / Custom** | Per-exam real patterns, or your own custom pattern |
+
+Real countdown, autosave, reload survival, **auto-submit at zero**, leave-warning, **no hints** — a real exam, not a quiz with a timer on top.
+
+### 📊 6. Analyse Results + Revise Intelligently
+- Detailed results + **per-question review**
+- Personal analysis + improvement plan
+- Weak-topic revision + **spaced repetition**
+- **Trend report with charts** — from your own uploaded papers only (e.g. "1 paper, 2024, 4 questions")
+
+### 📖 7. PYQ Library — Real Sources Only
+- **MAKAUT:** official 2009–2013 + unofficial 2018–2025, with named papers (e.g. BCAC102 C — 2024, 2025; BCAC101 Digital Electronics — 2025)
+- **CBSE, JEE, UPSC, GATE, ICAI, WB boards** — official source links only
+- Unverified links are labelled *"link not yet verified — check the official site"* — never guessed URLs
+- Only uploaded papers are analysed
+
+### 🔔 Notifications
+- Bell with unread-count badge
+- Exam countdowns (7 days / 3 days / tomorrow / exam day), study reminders, weak-topic nudges
+- Phone/browser notifications, per-type switches, daily reminder at a time you pick, test notification
+
+### 👤 Real Login + User Database
+- **Sign up / Sign in** with email + password
+- **True email OTP** — send code + verify, no fake OTP
+- **Continue with Google**
+- **Forgot password** + sign out
+- Every real sign-in creates a **profiles** row in Supabase (name, email, joined date, last active)
+- Your subjects, notes, questions, mock results and progress sync by user ID — **sign in on any device, everything comes back**
+- No fake users. No demo login. A profile exists only after a real sign-in.
+
+### 🎨 Design
+- Warm paper `#FAF9F6`, deep blue `#243B67`, amber `#FFB86B`, mint `#BDEDDC`
+- Desktop sidebar: Dashboard / Exams / Subjects / Practice / Revision / Progress
+- Mobile bottom nav: Home / Learn / Practice / Progress + large Today's Mission card
+- English + Hinglish, light + dark mode, low-data mode
+- Mobile-first, no horizontal overflow
+
+---
+
+## 🚀 How to Use
+
+### For Students — Your First Exam in 5 Steps
+1. **Open StudySOS** — no sign-up needed to start
+2. **Create your exam** — name, subject, exam date, daily study hours, preparation level
+3. **Upload your syllabus** — PDF, photo, or paste the text. Watch the **% progress bar**
+4. **Check your topics** — edit, set priorities, tick topics done as you learn
+5. **Follow Today's Mission** — your real tasks for today, with minutes. Practise, take a mock, revise your weak topics
+
+### The 7-Step Flow
+```
+🎓 Prepare for My Exam
+1. Upload syllabus    →  2. Analyse the exam    →  3. Learn
+4. Practise           →  5. Real mock exam      →  6. Analyse results
+7. Revise intelligently
+```
+
+### Exams Supported
+MAKAUT • CBSE • ICSE • WBBSE • WBCHSE • JEE Main • JEE Advanced • NEET • UPSC CSE • GATE • CA Foundation / Inter / Final • SSC • Banking • State boards • Other / Custom
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Markup | Plain HTML5 — semantic, no framework |
-| Styling | Plain CSS3 — custom properties, light/dark themes, responsive grids |
-| Logic | Vanilla JavaScript (ES5-style, two UI layers) — no build step, no dependencies |
-| Storage | Browser `localStorage` on this device — tasks, vault entries, saved plans, history |
-| Backend (optional) | Aryan's own backend — Node.js + Express + SQLite, email + password login (JWT), no key. See `../own-backend/` |
+| Frontend | HTML5, CSS3, JavaScript (single-page app) |
+| PWA | Manifest + Service Worker, installable, offline-ready |
+| PDF | pdf.js (CDN) + built-in `assets/pdf-text.js` backup reader |
+| OCR | Tesseract.js (loads once from CDN, needs internet the first time) |
+| Backend | **Supabase** (free) — Auth, PostgreSQL, Row Level Security, Storage |
+| Hosting | GitHub Pages |
 
-## 📁 File structure
+---
+
+## 📁 Project Structure
 
 ```
-lifeadmin-files/
-├── index.html      # App shell — views, navigation, help, settings (links style.css + app.js)
-├── style.css       # All styles: tokens, shell, cards, calendar, history, settings, print
-├── app.js          # All logic: 13 workflow templates, tasks, vault, calendar, saved, history
-├── manifest.json   # PWA manifest (name, colours, icons, standalone display)
-├── icon-192.png    # PWA icon, 192x192 — real picture: organiser folder with calendar, document and key on deep green
-├── icon-512.png    # PWA icon (maskable), 512x512 — real picture: organiser folder with calendar, document and key on deep green
-├── sw.js           # Service worker — network-first, cache fallback for offline use after first load
-└── README.md       # You are here
+studysos/
+├── index.html                  # The app — UI, layout, all screens
+├── style.css                   # All styling
+├── app.js                      # All app logic
+├── assets/
+│   ├── pdf-text.js             # Built-in PDF text extractor (backup reader)
+│   ├── sw.js                   # Service worker (offline + notifications)
+│   ├── manifest.webmanifest    # PWA manifest
+│   └── icon.svg                # App icon
+└── README.md                   # You are here
 ```
 
-## 🔌 Backend setup (optional — Developer Only, own backend)
+> The `assets/` files **must stay in the `assets/` folder**, beside `index.html` at the root.
 
-LifeAdmin works **fully on this device with no backend at all**. The backend is only for the developer, hidden under **Settings → Developer Only** (the very last, collapsed section at the bottom of Settings):
+---
 
-1. Deploy Aryan's own backend first — see `../own-backend/` (Node.js + Express + SQLite). Free on Render: New → Web Service → connect the repo → Render reads `render.yaml` → set `JWT_SECRET` in Render → Environment. It goes live at e.g. `https://aryan-own-backend.onrender.com`.
-2. In LifeAdmin, open **Settings → Developer Only** and enter the **Own Backend API Base URL** (e.g. `https://aryan-own-backend.onrender.com`). No key is needed — this backend uses email + password login, not an API key.
-3. Tap **Save & connect**. LifeAdmin does a real `GET {URL}/api/health` check and shows honestly whether it is connected or not. The server creates its own tables — there is no setup SQL to run.
-4. Go to **Settings → Profile & Account** and **Sign up** with your email + password (at least 6 characters), or **Sign in** if you already have an account. One account works in all 7 own-backend apps. **Sync my data now** saves your plans, documents and history to your backend; signing in on another device pulls them back (only when the device copy is empty).
-5. OTP login is also offered (Email me an OTP code) — honest limit: it is a dev OTP, the code is printed in the server console only and no SMS is ever sent.
-6. Tap **Remove** in Developer Only any time to disconnect and sign out — the app goes back to on-device-only mode.
+## ⚙️ Backend Setup (Supabase)
 
-Status is shown honestly in both places: Developer Only shows Connected / Saved-but-unreachable / Not configured, and Profile &amp; Account shows Signed in / Not signed in. Your plans and documents still live on this device — connecting a backend does not move or upload them until you sign in and sync.
+> **Only the owner does this once. Other users just open the app, sign up with email/Google, and study — no Supabase account, no keys, no SQL for them.**
 
-## ⚙️ Settings — what is in it
+### Step 1 — Create the project
+1. Go to https://supabase.com/ → **New project**
+2. Name it **`StudySOS`**, choose the Free plan, create it
 
-| Section | What it does |
-|---|---|
-| **Profile & Account** | Sign up / sign in with email + password on your own backend, OTP login, display name (saved on this device), Sync my data now, Sign out |
-| **Appearance** | Light / Dark / System theme, remembered on this device |
-| **Language** | Preferred language (English, Hindi, Bengali, Hinglish) — saved on this device; the app interface itself is in English for now |
-| **Notifications** | Enable device notifications, send a test notification, toggles for in-app bell / deadline alerts / document expiry alerts; the bell opens the on-device notification centre |
-| **Privacy & Data** | Export my data (JSON download), Clear history, Clear saved plans, Delete all my data — each destructive action asks you to tap twice to confirm |
-| **About** | What LifeAdmin does, and credit to Aryan Kumar Shah |
-| **Help** | Opens the in-app help drawer (how it works, shortcuts, privacy) |
-| **Developer Only** (last, collapsed) | Own Backend API Base URL, Save & connect (real `/api/health` check), Remove |
+### Step 2 — Copy the keys
+1. In your StudySOS project → **Settings → API**
+2. Copy the **Project URL** — looks like `https://xouengqptjqqoztluvmk.supabase.co`
+3. Copy the **Publishable key** — starts with `sb_publishable_…`
+4. ⚠️ **Never** copy the `service_role` / secret key into the app, and never send any key in chat
 
-### Notifications — honest limits
+### Step 3 — Paste them in StudySOS
+1. Open StudySOS → **Account** (bottom bar) → **Backend Setup**
+2. Paste the **Project URL** in the first box
+3. Paste the **Publishable key** in the second box
+4. Tap **Save & connect**
 
-Notifications are created on this device from your own tasks and documents — overdue tasks, deadlines due soon, expired / expiring documents. There is no notification server and nothing is pushed while the app is fully closed. Device notifications appear only after you allow them in Settings → Notifications, and only while LifeAdmin is open (it checks when it opens and every minute while it stays open). The bell always shows your in-app notifications, with a count of unread ones.
+### Step 4 — Run the setup SQL
+1. In StudySOS → Account → Backend Setup, tap **Copy setup SQL**
+2. In Supabase → **SQL Editor → New query** → paste it → **Run**
+3. It must say: **"Success. No rows returned."**
+4. Back in StudySOS, tap **Save & connect** again — it should say **Connected**
 
-## 🌐 Deploy on GitHub Pages
+> Until connected, the app says honestly: *"Backend not connected yet — data is on this device only"*. No fake Google login, no fake OTP.
 
-1. Create a repository (e.g. `lifeadmin`) and upload all files in this folder to its root.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Save. Your site goes live at `https://<your-username>.github.io/lifeadmin/`.
-5. No build step, no secrets, no server — it is a fully static site.
+### Step 5 — Enable login providers
+Supabase → **Authentication → Providers** → enable **Email** and **Google**.
 
-## 🔒 Privacy
+---
 
-- **There is no account and no server by default.** Tasks, vault entries, attached files and history live in this browser's local storage, on this device only.
-- **Nothing is sent anywhere** unless you connect your own backend in Developer Only and sign in — then your plans, documents and history sync to your own server under your account, and only your account can see them.
-- **Clearing this browser's site data deletes your on-device data** — download or copy a plan if you want a copy elsewhere.
-- Steps and links point to official Indian government portals. LifeAdmin never asks for your Aadhaar number, OTP, password or bank details.
+## 🌐 Deploy to GitHub Pages
+
+1. Create a **Public** repo named **`studysos`** on GitHub
+2. Upload **all files** from this folder to the repo root (`index.html`, `style.css`, `app.js` at the root, `assets/` folder beside them)
+3. Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` → Folder: `/ (root)` → **Save**
+4. Your site goes live at `https://aryancodes-dev.github.io/studysos/`
+
+---
+
+## 🔒 Privacy & Security
+
+- No API keys or secrets are hardcoded in the app — ever
+- Your Supabase keys are entered by you, stored only on your device
+- Your data syncs under **your** user ID only — Row Level Security means no user can see another user's data
+- No fake login, no fake OTP, no fake data — everything is real or clearly labelled
+
+---
 
 ## 🤝 Contributing
 
-1. Fork the repository.
-2. Create a branch for your change (`git checkout -b improve-aadhaar-workflow`).
-3. Keep workflows honest: steps and links must match the official portal, and never invent a fee, form or document.
-4. Test on mobile and desktop before opening a pull request.
-
-## 🙏 Credit
-
-Built by **Aryan Kumar Shah** — aspiring software developer, BCA student at MAKAUT, West Bengal. LifeAdmin is his app for making Indian admin work simple for everyone.
+Found a wrong PYQ source, a changed exam pattern, or a bug?
+Open an issue with the **official source link** — real sources only, no invented data.
 
 ---
 
 <div align="center">
 
-**LifeAdmin — Let's get things done.** 🇮🇳
+**Built by [Aryan Kumar Shah](https://github.com/aryancodes-dev) — Aspiring Software Developer**
+
+*Study less randomly. Prepare more intelligently.* 🎓
 
 </div>

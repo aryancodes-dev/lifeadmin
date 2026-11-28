@@ -1,0 +1,25 @@
+{
+  "background_color": "#FAF9F6",
+  "description": "Your exam, planned day by day. Real syllabus, real timetable, focus timer, your own questions and a mistake notebook. No account, no upload.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "name": "StudySOS",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "StudySOS",
+  "start_url": "index.html",
+  "theme_color": "#243B67"
+}
