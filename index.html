@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#253E35" />
+<meta name="description" content="LifeAdmin — organise your life admin tasks, documents and plans. Turn any real-life Indian admin task into a step-by-step plan with the documents you need and the real official links." />
+<link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+<link rel="manifest" href="manifest.json" />
+<title>LifeAdmin — Let's get things done.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="overview">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark">LA</span>LifeAdmin</div>
+    <div class="spacer"></div>
+    <button class="icon-btn square" id="notifBtn" type="button" aria-label="Notifications" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-badge" id="notifBadge" hidden></span></button>
+    <button class="icon-btn square saved-top-btn" id="savedTopBtn" type="button" aria-label="Saved plans and messages"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></button>
+    <button class="icon-btn square" id="settingsTopBtn" type="button" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="icon-btn square" id="helpBtn" type="button" aria-label="Help and keyboard shortcuts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch dark or light mode">Theme</button>
+  </div>
+</header>
+<div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="Notifications">
+  <div class="notif-head"><h3>Notifications</h3><button class="btn small" type="button" id="notifMarkAllBtn">Mark all as read</button></div>
+  <div class="notif-list" id="notifList"></div>
+  <div class="empty" id="notifEmpty"><b>No notifications</b>Nothing is overdue or due soon. Deadlines and expiring documents will appear here.</div>
+  <p class="notif-note">Made on this device from your own tasks and documents. LifeAdmin has no notification server — nothing is pushed while the app is fully closed.</p>
+  <div class="row-actions"><button class="btn small" type="button" id="notifSettingsBtn">Notification settings</button></div>
+</div>
+<div id="pageBanner" aria-live="polite"></div>
+<div class="app">
+  <nav class="sidebar" aria-label="Main">
+    <div class="side-nav" role="list">
+      <button type="button" data-view="overview" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Overview</button>
+      <button type="button" data-view="tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tasks<span class="nav-count" id="navTaskCount"></span></button>
+      <button type="button" data-view="documents"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Documents</button>
+      <button type="button" data-view="calendar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendar</button>
+      <button type="button" data-view="saved"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>Saved</button>
+      <button type="button" data-view="history"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>History<span class="nav-count" id="navHistCount"></span></button>
+      <button type="button" data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+    </div>
+    <div class="side-note">
+      <b>Private by design</b>
+      Everything stays in this browser on this device unless you connect your own backend in Settings &rarr; Developer Only. Vault file attachments are never uploaded without that.
+      <div class="kbd-row"><span><kbd>/</kbd> search</span><span><kbd>N</kbd> new task</span><span><kbd>T</kbd> theme</span><span><kbd>?</kbd> help</span></div>
+    </div>
+  </nav>
+  <main class="content" id="mainContent">
+
+    <!-- ============ OVERVIEW ============ -->
+    <div class="view active" data-view-panel="overview">
+      <div class="hero">
+        <div class="date-line" id="heroDate"></div>
+        <h1>Let&rsquo;s get things done.</h1>
+        <p class="hero-desc">Organise your life admin tasks, documents and plans &mdash; step by step, with the documents you need and the real official links.</p>
+        <span class="hero-count" id="heroCount">No tasks due today</span>
+        <p class="sub" id="heroSummary">Type any real-life task below. LifeAdmin turns it into a step-by-step plan with the documents you need and the real official links &mdash; no signup, everything saved on this device.</p>
+      </div>
+
+      <form class="composer" id="composerForm">
+        <label for="taskInput">What do you need to get done?</label>
+        <div class="composer-row">
+          <input type="text" id="taskInput" placeholder='e.g. "renew my driving licence"' autocomplete="off" />
+          <button class="btn primary" type="submit" id="composerBtn">Build my steps</button>
+        </div>
+        <div class="try-chips" id="tryChips" aria-label="Try an example"></div>
+        <div class="match-note" id="matchNote" role="status"></div>
+        <div class="processing-note" id="processingNote" role="status"><span class="spinner" aria-hidden="true"></span><span>Matching your task to a verified workflow&hellip;</span></div>
+      </form>
+
+      <section id="today-sec" aria-label="Today's tasks">
+        <div class="sec-head">
+          <h2>Today&rsquo;s tasks</h2>
+          <span class="count" id="todayCount"></span>
+        </div>
+        <div class="task-list" id="todayList"></div>
+        <div class="empty" id="todayEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <b>Nothing due today</b>
+          You&rsquo;re clear for today. Add a task above, or start from a ready workflow below.
+        </div>
+        <button class="btn block" type="button" data-goto-view="tasks" style="margin-top:12px">View all tasks</button>
+      </section>
+
+      <section id="home-history-sec" aria-label="Recent history">
+        <div class="sec-head">
+          <h2>History</h2>
+          <span class="count" id="homeHistCount"></span>
+          <div class="spacer"></div>
+          <button class="link-btn" type="button" data-goto-view="history">Open History</button>
+        </div>
+        <div class="hist-grid" id="homeHistList"></div>
+        <div class="empty" id="homeHistEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <b>Nothing here yet</b>
+          When you create or finish a plan, it will appear here &mdash; and in the full History section.
+        </div>
+      </section>
+
+      <section id="templates-sec">
+        <div class="sec-head">
+          <h2>Start from a ready workflow</h2>
+          <div class="spacer"></div>
+          <span class="count">Real steps &middot; official links</span>
+        </div>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <p style="color:var(--ink-3); font-size:13px; margin-top:10px;">Government rules, fees and forms change. Every workflow carries the official link &mdash; always verify on the official site before you apply.</p>
+      </section>
+    </div>
+
+    <!-- ============ TASKS ============ -->
+    <div class="view" data-view-panel="tasks">
+      <section id="tasks-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>My Tasks</h2>
+          <span class="count" id="taskCount"></span>
+        </div>
+        <div class="toolbar no-print">
+          <input type="search" id="searchInput" placeholder="Search tasks&hellip; ( / )" aria-label="Search tasks" />
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="due" aria-pressed="false">Due soon</button>
+          <button class="chip" type="button" data-filter="overdue" aria-pressed="false">Overdue</button>
+          <button class="chip" type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty" id="taskEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+          <b>No tasks yet</b>
+          Type a task on the Overview, or start from a ready workflow &mdash; your plan will appear here.
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ DOCUMENTS ============ -->
+    <div class="view" data-view-panel="documents">
+      <section id="vault-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>Document Vault</h2>
+          <span class="count">What you have, and when it expires</span>
+        </div>
+        <div class="banner warning" id="vaultWarning" role="alert"></div>
+        <div class="vault-list" id="vaultList"></div>
+        <div class="empty" id="vaultEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <b>No documents recorded yet</b>
+          Add the documents you already have &mdash; Aadhaar, PAN, passport, certificates &mdash; so you always know what is ready and what is about to expire.
+        </div>
+        <form class="form-card" id="vaultForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="vaultName">Document name</label>
+              <input type="text" id="vaultName" placeholder="e.g. Passport" required />
+            </div>
+            <div class="field">
+              <label for="vaultExpiry">Expiry date (if it has one)</label>
+              <input type="date" id="vaultExpiry" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vaultNote">Note</label>
+            <input type="text" id="vaultNote" placeholder="e.g. Kept in the blue file at home &middot; Number ends 4821" />
+          </div>
+          <div class="field">
+            <label for="vaultFile">Attach a copy (optional)</label>
+            <input type="file" id="vaultFile" accept="image/*,.pdf" />
+            <div class="hint">The file stays in this browser on this device only &mdash; it is never uploaded anywhere. Files up to about 1.5 MB.</div>
+          </div>
+          <button class="btn primary" type="submit">Add to vault</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- ============ CALENDAR ============ -->
+    <div class="view" data-view-panel="calendar">
+      <section id="calendar-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>Calendar</h2>
+          <span class="count">Deadlines, follow-ups, expiring documents</span>
+        </div>
+        <div class="cal-wrap">
+          <div class="cal-head">
+            <button class="btn small" type="button" id="calPrev" aria-label="Previous month">&larr; Prev</button>
+            <h3 id="calTitle"></h3>
+            <button class="btn small" type="button" id="calNext" aria-label="Next month">Next &rarr;</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span><span class="dot red"></span>Overdue / expired</span>
+            <span><span class="dot amber"></span>Due soon</span>
+            <span><span class="dot green"></span>Coming up</span>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="sec-head"><h2 style="font-size:18px">Agenda</h2><span class="count" id="calAgendaCount"></span></div>
+          <div class="up-list" id="calAgenda"></div>
+          <div class="empty" id="calAgendaEmpty">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <b>Nothing scheduled</b>
+            Add a deadline to a task, a follow-up date to a step, or an expiry date in your Document Vault &mdash; it will show up here.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SAVED ============ -->
+    <div class="view" data-view-panel="saved">
+      <section id="saved-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>Saved plans</h2>
+          <span class="count" id="savedCount"></span>
+        </div>
+        <div class="task-list" id="savedList"></div>
+        <div class="empty" id="savedEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <b>No completed plans yet</b>
+          Finished tasks land here. You can reopen any of them &mdash; and everything you do is also kept in History.
+        </div>
+      </section>
+
+      <section id="messages-sec">
+        <div class="sec-head">
+          <h2>Ready-to-copy messages</h2>
+          <span class="count">Fill the [brackets], then send</span>
+        </div>
+        <div id="msgList"></div>
+      </section>
+    </div>
+
+    <!-- ============ HISTORY ============ -->
+    <div class="view" data-view-panel="history">
+      <section id="history-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>History</h2>
+          <span class="count" id="histCount"></span>
+          <div class="spacer"></div>
+          <button class="btn small danger" type="button" id="histClearBtn">Clear all history</button>
+        </div>
+        <div class="confirm-bar" id="histConfirm" role="alert">
+          <div class="banner-body"><b>Clear all history?</b><span>This removes every history entry on this device. Your tasks and documents are not affected.</span></div>
+          <div class="banner-actions">
+            <button class="btn small danger" type="button" id="histClearYes">Yes, clear all</button>
+            <button class="btn small" type="button" id="histClearNo">Keep history</button>
+          </div>
+        </div>
+        <div id="histGroups"></div>
+        <div class="empty" id="histEmpty">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <b>No history yet</b>
+          Create a plan, finish a task, or add a document &mdash; it will show up here, grouped by day.
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div class="view" data-view-panel="settings">
+      <section id="settings-sec" style="margin-top:24px">
+        <div class="sec-head">
+          <h2>Settings</h2>
+          <span class="count">Account, appearance, language, notifications, privacy and data</span>
+        </div>
+        <div class="set-grid">
+          <div class="set-card" id="settingsAccount">
+            <h3>Profile &amp; Account</h3>
+            <p id="authNeedBackend">Login needs your own backend. Connect it in <b>Developer Only</b> at the bottom of this page first — accounts are real accounts on your own server, there is no fake login. Without a backend, LifeAdmin works fully on this device with no account.</p>
+            <div id="authSignedOut" hidden>
+              <div class="field">
+                <label for="authName">Your name (sign-up only)</label>
+                <input type="text" id="authName" placeholder="Your full name" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="authEmail">Email</label>
+                <input type="email" id="authEmail" placeholder="you@gmail.com" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="authPass">Password</label>
+                <input type="password" id="authPass" placeholder="At least 6 characters" autocomplete="current-password" />
+              </div>
+              <div class="row-actions">
+                <button class="btn primary" type="button" id="authSignInBtn">Sign in</button>
+                <button class="btn" type="button" id="authSignUpBtn">Sign up</button>
+              </div>
+              <div class="field mt12">
+                <label for="authOtp">Email OTP code</label>
+                <div class="flex-row"><input type="text" id="authOtp" placeholder="6-digit code from the server" autocomplete="one-time-code" class="flex-grow" /><button class="btn" type="button" id="authOtpVerifyBtn">Verify OTP</button></div>
+                <div class="hint">OTP is a dev login on your own backend: the code is printed in the server console only — no SMS is ever sent. Use email + password for normal sign-in.</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn" type="button" id="authOtpSendBtn">Email me an OTP code</button>
+              </div>
+            </div>
+            <div id="authSignedIn" hidden>
+              <p class="auth-who" id="authWho"></p>
+              <p class="auth-meta" id="authMeta"></p>
+              <div class="field">
+                <label for="profileName">Display name (saved on this device)</label>
+                <div class="flex-row"><input type="text" id="profileName" placeholder="Your name" autocomplete="name" class="flex-grow" /><button class="btn" type="button" id="saveProfileNameBtn">Save name</button></div>
+                <div class="hint">Your name on the server is set when you sign up. This display name is saved on this device only.</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn primary" type="button" id="authSyncBtn">Sync my data now</button>
+                <button class="btn" type="button" id="authSignOutBtn">Sign out</button>
+              </div>
+              <p class="mt12">Signing out keeps this device&rsquo;s copy on this device. Sign in on any device with the same account to pull your synced data back.</p>
+            </div>
+            <p class="status-line mt12" id="authStatus"><b>Status:</b> Not signed in.</p>
+          </div>
+          <div class="set-card">
+            <h3>Appearance</h3>
+            <p>Light, dark, or follow your device. Your choice is remembered on this device.</p>
+            <div class="row-actions" role="group" aria-label="Theme">
+              <button class="btn small toggle-btn" type="button" id="themeLightBtn" aria-pressed="false">Light</button>
+              <button class="btn small toggle-btn" type="button" id="themeDarkBtn" aria-pressed="false">Dark</button>
+              <button class="btn small toggle-btn" type="button" id="themeSystemBtn" aria-pressed="true">System</button>
+            </div>
+            <div class="row-actions mt8">
+              <button class="btn" type="button" id="settingsThemeBtn">Switch theme</button>
+            </div>
+          </div>
+          <div class="set-card">
+            <h3>Language</h3>
+            <p>Your preferred language for tasks and searches. Saved on this device.</p>
+            <div class="field">
+              <label for="setLang">Preferred language</label>
+              <select id="setLang">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="hinglish">Hinglish</option>
+              </select>
+              <div class="hint">The app interface itself is in English for now — this preference is saved and used for your tasks and searches.</div>
+            </div>
+            <div class="row-actions">
+              <button class="btn primary" type="button" id="saveLangBtn">Save language</button>
+            </div>
+          </div>
+          <div class="set-card">
+            <h3>Notifications</h3>
+            <p id="notifPermText">Notifications are made on this device from your own tasks and documents.</p>
+            <div class="row-actions">
+              <button class="btn" type="button" id="notifEnableBtn">Enable device notifications</button>
+              <button class="btn" type="button" id="notifTestBtn">Send test notification</button>
+            </div>
+            <div class="field mt12">
+              <label>What notifies you</label>
+              <div class="row-actions">
+                <button class="btn small toggle-btn" type="button" id="notifInAppBtn" aria-pressed="true">In-app notifications (bell): On</button>
+                <button class="btn small toggle-btn" type="button" id="notifDeadlineBtn" aria-pressed="true">Deadline alerts: On</button>
+                <button class="btn small toggle-btn" type="button" id="notifExpiryBtn" aria-pressed="true">Document expiry alerts: On</button>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button class="btn" type="button" id="notifOpenCentreBtn">Open notification centre</button>
+            </div>
+            <p class="mt12">Honest limits: LifeAdmin has no server sending push messages. Device notifications appear only after you allow them above, and while LifeAdmin is open on this device — it checks for due deadlines when it opens and every minute while it stays open. The bell at the top always shows your in-app notifications.</p>
+          </div>
+          <div class="set-card">
+            <h3>Privacy &amp; Data</h3>
+            <p id="settingsDataText">Your tasks, documents and history are stored in this browser on this device only. Nothing is uploaded unless you sign in with your own backend.</p>
+            <p id="settingsActivityText">See everything you have created and finished, grouped by day, in History.</p>
+            <div class="row-actions">
+              <button class="btn" type="button" id="exportDataBtn">Export my data (JSON)</button>
+              <button class="btn" type="button" data-goto-view="history">Open History</button>
+              <button class="btn" type="button" data-goto-view="saved">Saved plans</button>
+            </div>
+            <div class="row-actions mt8">
+              <button class="btn" type="button" id="clearHistoryBtn">Clear history</button>
+              <button class="btn" type="button" id="clearSavedBtn">Clear saved plans</button>
+              <button class="btn danger" type="button" id="deleteAllBtn">Delete all my data</button>
+            </div>
+            <p class="mt12">Clear history removes history entries only. Clear saved plans removes completed plans only. Delete all my data removes your tasks, documents, history and sign-in on this device — your backend URL and appearance / language choices stay. Each one asks you to tap twice to confirm.</p>
+          </div>
+          <div class="set-card">
+            <h3>About</h3>
+            <p>LifeAdmin organises your life admin tasks, documents and plans. It turns any real-life Indian admin task into a step-by-step plan with the documents you need and the real official links — 13 verified workflows, a Document Vault, calendar, saved plans and history.</p>
+            <p>Built by <b>Aryan Kumar Shah</b> — aspiring software developer, BCA student at MAKAUT, West Bengal.</p>
+            <p class="mb0">Version: LifeAdmin with own-backend connection (Node.js + Express + SQLite backend, email + password login).</p>
+          </div>
+          <div class="set-card">
+            <h3>Help</h3>
+            <p>How LifeAdmin works, keyboard shortcuts, and how your privacy is handled.</p>
+            <div class="row-actions">
+              <button class="btn" type="button" id="settingsHelpBtn">Open help</button>
+            </div>
+          </div>
+          <div class="set-card">
+            <h3>Your activity</h3>
+            <p>See everything you have created and finished, grouped by day.</p>
+            <div class="row-actions">
+              <button class="btn primary" type="button" data-goto-view="history">Open History</button>
+              <button class="btn" type="button" data-goto-view="saved">Saved plans</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-card dev-card" id="devCard">
+          <button class="dev-toggle" type="button" id="devToggle" aria-expanded="false" aria-controls="devBody">
+            <h3>Developer Only</h3>
+            <span class="dev-state" id="devState">Show</span>
+          </button>
+          <div class="dev-body" id="devBody" hidden>
+            <p class="dev-note">For the app developer only. Normal users never need anything in here. LifeAdmin works fully on this device without any of this — the app can also work offline / local without a backend.</p>
+            <h3 class="dev-sub">Own Backend connection</h3>
+            <div class="field">
+              <label for="backendUrl">Own Backend API Base URL</label>
+              <input type="url" id="backendUrl" placeholder="https://aryan-own-backend.onrender.com" autocomplete="off" spellcheck="false" />
+              <div class="hint">Your own backend (Node.js + Express + SQLite). No key is needed — this backend uses email + password login, in Profile &amp; Account above. The server creates its own tables; there is no setup SQL to run.</div>
+            </div>
+            <div class="row-actions mb12">
+              <button class="btn primary" type="button" id="backendSave">Save &amp; connect</button>
+              <button class="btn danger" type="button" id="backendRemove">Remove</button>
+            </div>
+            <p class="status-line" id="backendStatus"><b>Status:</b> Not configured. The app is running fully on this device.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>LifeAdmin keeps everything on this device, in this browser, unless you sign in with your own backend (Settings &rarr; Developer Only). Nothing is sent to a server otherwise.</p>
+      <p>Steps and links point to official Indian government portals. Rules, fees and forms change &mdash; verify on the official site before applying.</p>
+    </footer>
+  </main>
+
+  <!-- ============ RIGHT RAIL ============ -->
+  <aside class="rail" id="rail" aria-label="Upcoming and quick add">
+    <section id="upcoming-sec">
+      <div class="sec-head">
+        <h2>Upcoming &amp; reminders</h2>
+      </div>
+      <div class="up-list" id="upList"></div>
+      <div class="empty" id="upEmpty">
+        <b>Nothing coming up</b>
+        Add a deadline to a task, a follow-up date to a step, or an expiry date in your Document Vault &mdash; it will show up here.
+      </div>
+    </section>
+    <section aria-label="Quick add">
+      <form class="quick-add" id="quickAddForm">
+        <h3>Quick add</h3>
+        <p>Add a task in seconds &mdash; open its plan to add steps, documents and notes.</p>
+        <div class="field">
+          <label for="quickTitle">Task</label>
+          <input type="text" id="quickTitle" placeholder="e.g. Renew passport" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="quickDate">Deadline (optional)</label>
+          <input type="date" id="quickDate" />
+        </div>
+        <button class="btn primary block" type="submit">Add task</button>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<!-- ============ BOTTOM NAV + FAB (mobile) ============ -->
+<nav class="bottomnav" aria-label="Main">
+  <button type="button" data-view="overview" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Today</button>
+  <button type="button" data-view="tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tasks</button>
+  <button type="button" data-view="documents"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Documents</button>
+  <button type="button" data-view="calendar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendar</button>
+  <button type="button" data-view="history"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>History</button>
+</nav>
+<button class="fab" id="fabBtn" type="button" aria-label="Add a new task"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+
+<!-- ============ HELP (in place) ============ -->
+<div class="help-backdrop" id="helpBackdrop"></div>
+<aside class="help-drawer" id="helpDrawer" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <button class="icon-btn square help-close" id="helpClose" type="button" aria-label="Close help"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <h2 id="helpTitle">How LifeAdmin works</h2>
+  <p>LifeAdmin turns a real-life admin job into a plan you can actually follow &mdash; with the real steps, the documents you need, and the official link for each step.</p>
+  <h3>Your way around</h3>
+  <ul>
+    <li><b>Overview</b> &mdash; today&rsquo;s tasks, the task builder, and all 13 ready workflows.</li>
+    <li><b>Tasks</b> &mdash; every plan, with search and Due soon / Overdue / Done filters.</li>
+    <li><b>Documents</b> &mdash; your vault, with expiry alerts. Files stay in this browser only.</li>
+    <li><b>Calendar</b> &mdash; deadlines, step follow-ups and document expiries in one agenda.</li>
+    <li><b>Saved</b> &mdash; finished plans and the ready-to-copy messages.</li>
+    <li><b>History</b> &mdash; everything you created and finished, grouped by day. Tap any entry to reopen it.</li>
+    <li><b>Settings</b> &mdash; appearance, your activity and your data on this device.</li>
+  </ul>
+  <h3>Keyboard shortcuts</h3>
+  <div class="shortcuts">
+    <span><kbd>/</kbd></span><span>Search tasks</span>
+    <span><kbd>N</kbd></span><span>New task</span>
+    <span><kbd>T</kbd></span><span>Switch light / dark theme</span>
+    <span><kbd>?</kbd></span><span>Open this help</span>
+    <span><kbd>Esc</kbd></span><span>Close a plan or this help</span>
+  </div>
+  <h3>Your privacy</h3>
+  <p>By default there is no account and no server: tasks, vault entries and attached files live in this browser&rsquo;s local storage on this device only. If you connect your own backend in Settings &rarr; Developer Only and sign in, your tasks, documents and history can sync to your own server under your account. Clearing this browser&rsquo;s site data deletes the on-device copy &mdash; copy a plan as text or download it if you want a copy elsewhere.</p>
+  <h3>About the steps</h3>
+  <p>Workflows follow the official process as published by the government portal linked in each step. Rules, fees and forms change &mdash; always verify on the official site before you apply. If LifeAdmin has no verified workflow for your exact task, it says so honestly and gives you a general structure instead of inventing steps.</p>
+  <h3>Works offline</h3>
+  <p>Once loaded, LifeAdmin works without internet for everything you have already saved. Official links need internet, as they open government portals.</p>
+</aside>
+
+<!-- Task detail sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-in" id="sheetIn"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
